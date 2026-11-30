@@ -12,6 +12,7 @@ source ../.venv/bin/activate
 python -m src.generate          # data/synthetic: 600 train / 150 val / 150 test (~2 min, ~130 MB)
 python -m src.evaluate          # baseline on val -> prints "validation score"
 python -m src.evaluate --split test --show-worst 15
+python -m src.evaluate --method watershed   # tuned watershed variant (see EXPERIMENTS.md)
 python -m src.gallery --n 24 && open data/gallery/index.html   # real vs synthetic, GT and baseline overlays
 ```
 
@@ -53,7 +54,9 @@ python -m src.gallery --n 24 && open data/gallery/index.html   # real vs synthet
 ## Folder layout
 | Path | In git? | |
 |---|---|---|
-| `src/` | yes | generator, baseline, evaluation, gallery, ResNet18 count model |
+| `src/` | yes | generator, baseline, watershed, evaluation, gallery, ResNet18 count model |
+| `EXPERIMENTS.md` | yes | everything tried so far, results table, and a step-by-step approach guide |
+| `experiments/` | yes | one-off analysis scripts behind the numbers in EXPERIMENTS.md |
 | `DATASETS.md` | yes | public datasets for practicing small-object counting, with links and licenses |
 | `papers/README.md` | yes | key papers with links (PDFs kept locally only) |
 | `data/` | no | generated images, masks, labels, gallery, real-vs-synthetic comparison |

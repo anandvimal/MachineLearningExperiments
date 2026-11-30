@@ -2,6 +2,7 @@
 
     python -m src.evaluate                       # baseline on data/synthetic, split=val
     python -m src.evaluate --split test --show-worst 10
+    python -m src.evaluate --method watershed
 
 Score = exact-count accuracy. Also reports MAE, within-1 accuracy, signed bias (under-counting
 is the dangerous direction: a missed piece = lost tissue), a confusion matrix, and the worst cases.
@@ -15,7 +16,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.baseline import count_pieces
+from src import baseline, watershed
+
+METHODS = {"baseline": baseline.count_pieces, "watershed": watershed.count_pieces}
 
 
 def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
@@ -37,11 +40,13 @@ def main():
     ap.add_argument("--data", default="data/synthetic")
     ap.add_argument("--split", default="val")
     ap.add_argument("--show-worst", type=int, default=8)
+    ap.add_argument("--method", choices=sorted(METHODS), default="baseline")
     args = ap.parse_args()
 
     root = Path(args.data)
     df = pd.read_csv(root / "labels.csv")
     df = df[df.split == args.split].reset_index(drop=True)
+    count_pieces = METHODS[args.method]
     df["pred"] = [count_pieces(root / "images" / args.split / f"{i}.jpg") for i in df.id]
     df["err"] = df.pred - df["count"]
 
