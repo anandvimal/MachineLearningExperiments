@@ -9,3 +9,6 @@ tissue-fragment-counting/data/
 tissue-fragment-counting/third_party/
 tissue-fragment-counting/papers/*.pdf
 tissue-fragment-counting/notes/
+
+# VistaPath interview materials: private, never commit
+vistapath/
